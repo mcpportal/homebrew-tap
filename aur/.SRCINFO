@@ -1,0 +1,16 @@
+pkgbase = mcpportal
+	pkgdesc = Connect AI agents to an MCP Portal workspace
+	pkgver = 0.2.1
+	pkgrel = 1
+	url = https://github.com/mcpportal
+	arch = x86_64
+	arch = aarch64
+	license = LicenseRef-MCPPortal
+	options = !strip
+	options = !debug
+	source_x86_64 = mcpportal-0.2.1-x86_64.tar.gz::https://github.com/mcpportal/homebrew-tap/releases/download/v0.2.1/mcpportal-linux-x64.tar.gz
+	sha256sums_x86_64 = 6fac4a0042aa8cc2da86693861ddaa76cd560577d6751296126a0b3f4b9782a3
+	source_aarch64 = mcpportal-0.2.1-aarch64.tar.gz::https://github.com/mcpportal/homebrew-tap/releases/download/v0.2.1/mcpportal-linux-arm64.tar.gz
+	sha256sums_aarch64 = ceb323ba87fd2114d13198807c13e54f0a1f6141e66aeb6f4e9f40f11713c373
+
+pkgname = mcpportal
