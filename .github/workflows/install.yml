@@ -1,0 +1,69 @@
+# Installs the published version the way people do.
+name: Install
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  homebrew:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - run: |
+          command -v brew || echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
+      - run: brew install mcpportal/tap/mcpportal
+      - run: brew test mcpportal/tap/mcpportal
+      - name: The path saved for agents survives an upgrade
+        run: |
+          mcpportal connect codex < /dev/null > review.txt 2>&1 || true
+          cat review.txt
+          grep 'command = ' review.txt
+          ! grep Cellar review.txt
+  curl:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - run: curl -fsSL https://github.com/mcpportal/homebrew-tap/releases/latest/download/install.sh | sh
+      - run: ~/.local/bin/mcpportal version
+  arch:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - run: |
+          useradd -m builder
+          cp -r aur /home/builder/aur
+          chown -R builder /home/builder/aur
+          cd /home/builder/aur
+          su builder -c 'makepkg --printsrcinfo' | diff .SRCINFO -
+          su builder -c 'makepkg --noconfirm'
+          pacman -U --noconfirm mcpportal-*.pkg.tar.zst
+          mcpportal version
+  winget:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - shell: pwsh
+        run: |
+          $manifest = (Get-ChildItem winget/manifests/m/MCPPortal/CLI | Select-Object -Last 1).FullName
+          winget settings --enable LocalManifestFiles
+          winget validate --manifest $manifest --disable-interactivity
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          winget install --manifest $manifest --accept-package-agreements --accept-source-agreements --disable-interactivity
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $env:Path = [Environment]::GetEnvironmentVariable('Path', 'User') + ';' + "$env:LOCALAPPDATA\Microsoft\WinGet\Links;" + $env:Path
+          (Get-Command mcpportal).Source
+          mcpportal version
+          exit $LASTEXITCODE
