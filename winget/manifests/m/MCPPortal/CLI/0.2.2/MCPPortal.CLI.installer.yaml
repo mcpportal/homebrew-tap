@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.12.0.schema.json
+
+PackageIdentifier: MCPPortal.CLI
+PackageVersion: 0.2.2
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+- RelativeFilePath: mcpportal.exe
+  PortableCommandAlias: mcpportal
+Commands:
+- mcpportal
+Installers:
+- Architecture: x64
+  InstallerUrl: https://github.com/mcpportal/homebrew-tap/releases/download/v0.2.2/mcpportal-win32-x64.zip
+  InstallerSha256: 6F604FEA42559FA315FF312783E3DFD75C0A213CD50A35F3CEC2623BAB191256
+- Architecture: arm64
+  InstallerUrl: https://github.com/mcpportal/homebrew-tap/releases/download/v0.2.2/mcpportal-win32-arm64.zip
+  InstallerSha256: 868F728414FF2ECAAD69009C58DE0EF4AC062EF4DCB84E1281DC6378DE7ADCB9
+ManifestType: installer
+ManifestVersion: 1.12.0

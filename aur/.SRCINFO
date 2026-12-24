@@ -1,6 +1,6 @@
 pkgbase = mcpportal
 	pkgdesc = Connect AI agents to an MCP Portal workspace
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/mcpportal
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = mcpportal
 	license = LicenseRef-MCPPortal
 	options = !strip
 	options = !debug
-	source_x86_64 = mcpportal-0.2.1-x86_64.tar.gz::https://github.com/mcpportal/homebrew-tap/releases/download/v0.2.1/mcpportal-linux-x64.tar.gz
-	sha256sums_x86_64 = 6fac4a0042aa8cc2da86693861ddaa76cd560577d6751296126a0b3f4b9782a3
-	source_aarch64 = mcpportal-0.2.1-aarch64.tar.gz::https://github.com/mcpportal/homebrew-tap/releases/download/v0.2.1/mcpportal-linux-arm64.tar.gz
-	sha256sums_aarch64 = ceb323ba87fd2114d13198807c13e54f0a1f6141e66aeb6f4e9f40f11713c373
+	source_x86_64 = mcpportal-0.2.2-x86_64.tar.gz::https://github.com/mcpportal/homebrew-tap/releases/download/v0.2.2/mcpportal-linux-x64.tar.gz
+	sha256sums_x86_64 = 37d5039cb51a18f65f1085802ce328d3d07f98b45c8113b144a2b7aac632e5e7
+	source_aarch64 = mcpportal-0.2.2-aarch64.tar.gz::https://github.com/mcpportal/homebrew-tap/releases/download/v0.2.2/mcpportal-linux-arm64.tar.gz
+	sha256sums_aarch64 = edfd18eea794b44a3409cbeeb4d6916ce1a88e26a40bba315ee33923d7d8017e
 
 pkgname = mcpportal
