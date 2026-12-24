@@ -1,0 +1,33 @@
+MCP Portal CLI License
+
+Copyright (c) 2026 MCP Portal. All rights reserved.
+
+MCP Portal CLI ("the Software") is commercial software. It is licensed, not
+sold. By installing or using it you accept these terms.
+
+You may install the Software and use it to connect to MCP Portal, for personal
+or business purposes.
+
+You may not, without written permission from the owner of MCP Portal:
+
+1. copy the Software, except to install it, back it up or keep an unmodified
+   copy for installation inside your organization;
+2. publish, distribute, sell, rent or sublicense it;
+3. modify it or create works based on it;
+4. decompile, disassemble or otherwise reverse engineer it, except where the
+   law allows this and the right cannot be waived;
+5. remove or change its notices, or present it as your own product.
+
+Package registries and their mirrors may store and deliver unmodified official
+packages so that people can install the Software.
+
+This license does not give access to the source code or any right to the
+MCP Portal name and logo. Your right to use the Software ends if you break
+these terms.
+
+Bundled libraries are covered by their own licenses, listed in THIRD-PARTY.txt.
+Nothing here limits your rights under those licenses.
+
+The Software is provided "as is", without warranties of any kind. To the extent
+the law allows, the owner of MCP Portal is not liable for damages that result
+from its use.
