@@ -63,8 +63,11 @@ jobs:
         run: |
           $manifest = (Get-ChildItem winget/manifests/m/MCPPortal/CLI | Select-Object -Last 1).FullName
           winget settings --enable LocalManifestFiles
-          winget validate --manifest $manifest --disable-interactivity
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          winget --version
+          # Older winget versions warn about a schema header that winget-pkgs accepts.
+          $result = winget validate --manifest $manifest --disable-interactivity | Out-String
+          $result
+          if ($result -notmatch 'validation succeeded') { exit 1 }
           winget install --manifest $manifest --accept-package-agreements --accept-source-agreements --disable-interactivity
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           $env:Path = [Environment]::GetEnvironmentVariable('Path', 'User') + ';' + "$env:LOCALAPPDATA\Microsoft\WinGet\Links;" + $env:Path
