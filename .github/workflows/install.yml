@@ -21,6 +21,10 @@ jobs:
       - run: brew test mcpportal/tap/mcpportal
       - name: The path saved for agents survives an upgrade
         run: |
+          export MCPPORTAL_HOME="$HOME/portal-test" MCPPORTAL_KEY_FILE="$HOME/portal-test.key"
+          mkdir -m 700 "$MCPPORTAL_HOME"
+          (umask 077 && head -c 32 /dev/urandom > "$MCPPORTAL_KEY_FILE")
+          mkdir -p ~/.codex && touch ~/.codex/config.toml
           mcpportal connect codex < /dev/null > review.txt 2>&1 || true
           cat review.txt
           grep 'command = ' review.txt
